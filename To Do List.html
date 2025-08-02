@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      font-family: Quicksand, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: rgb(24, 23, 23);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      width: 80%;
+      max-width: 900px;
+    }
+
+    h1 {
+      text-align: center;
+      color: red;
+    }
+
+    input, select, button {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      color: red;
+    }
+
+    button {
+      background-color: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    input[type="text"], input[type="date"], select {
+      border: 1px solid #ccc;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List</h1>
+    <input type="text" id="taskName" placeholder="Task Name">
+    <select id="priority">
+      <option value="Low">Low</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="High">High</option>
+    </select>
+    <input type="date" id="startDate">
+    <input type="date" id="dueDate">
+    <button onclick="addTask()">Add</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task Name</th>
+          <th>Start Date</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="taskList">
+        <!-- Tasks will be added here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function addTask() {
+      const taskName = document.getElementById("taskName").value;
+      const startDate = document.getElementById("startDate").value;
+      const dueDate = document.getElementById("dueDate").value;
+      const priority = document.getElementById("priority").value;
+
+      const table = document.getElementById("taskList");
+      const row = table.insertRow();
+
+      row.innerHTML = `
+        <td>${taskName}</td>
+        <td>${startDate}</td>
+        <td>${dueDate}</td>
+        <td>${priority}</td>
+        <td>
+          <select>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </td>
+        <td>
+          <button onclick="editTask(this)">Edit</button>
+          <button onclick="deleteTask(this)">Delete</button>
+        </td>
+      `;
+
+      // Clear inputs
+      document.getElementById("taskName").value = "";
+      document.getElementById("startDate").value = "";
+      document.getElementById("dueDate").value = "";
+    }
+
+    function deleteTask(button) {
+      const row = button.parentNode.parentNode;
+      row.remove();
+    }
+
+    function editTask(button) {
+      alert("Edit functionality can be implemented here.");
+    }
+  </script>
+</body>
+</html>
